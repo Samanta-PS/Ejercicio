@@ -1,0 +1,23 @@
+def suma_recursiva(valor, lista):
+    # Caso base: si la lista está vacía
+    if len(lista) == 0:
+        return 0
+    
+    # Tomamos el primer elemento
+    primero = lista[0]
+    
+    # Si el elemento es mayor o igual al valor, se suma
+    if primero >= valor:
+        return primero + suma_recursiva(valor, lista[1:])
+    else:
+        return suma_recursiva(valor, lista[1:])
+
+
+# Ejemplo de uso
+numeros = [3, 8, 2, 10, 5, 1]
+
+valor = 5
+
+resultado = suma_recursiva(valor, numeros)
+
+print("La suma de los valores mayores o iguales a", valor, "es:", resultado)
